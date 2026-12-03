@@ -75,7 +75,7 @@ public class Macro extends Thread {
         } catch (AWTException e) {
             throw new RuntimeException(e);
         }
-        logger.info("初始化成功");
+        logger.info("Инициализация завершена");
     }
 
     /**
@@ -84,7 +84,7 @@ public class Macro extends Thread {
      */
     public void stopMacro() {
         isStop = true;
-        logger.info("停止宏");
+        logger.info("Остановка макроса");
     }
 
     /**

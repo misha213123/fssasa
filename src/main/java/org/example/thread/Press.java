@@ -91,23 +91,23 @@ public class Press extends Thread {
      */
     @Override
     public synchronized void run() {
-        logger.info("----------------Press Start------------------");
+        logger.info("----------------Начало компенсации отдачи------------------");
         try {
             robot = new Robot();
         } catch (AWTException e) {
             throw new RuntimeException(e);
         }
-        logger.debug("压枪路径坐标点数={}", offsetList.size());
+        logger.debug("Количество точек траектории: {}", offsetList.size());
         // 循环遍历坐标序列，直到收到停止信号
         while (!isStop) {
             for (Offset offset : offsetList) {
                 // 每步移动前检查停止信号，收到后立即跳出
                 if (isStop) break;
-                logger.debug("当前坐标={},{}", offset.getX(), offset.getY());
+                logger.debug("Текущие координаты: {},{}", offset.getX(), offset.getY());
                 robot.mouseMove(offset.getX(), offset.getY());
                 robot.delay(offset.getDelay());
             }
         }
-        logger.info("--------------Press End--------------------");
+        logger.info("--------------Конец компенсации отдачи--------------------");
     }
 }

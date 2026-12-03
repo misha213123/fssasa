@@ -84,7 +84,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
     static JComponent stateCard;
 
     /** 窗口标题 */
-    private final static String title = "行囊助手";
+    private final static String title = "CrossFireMacro — RU";
 
     /** 应用版本号 */
     private final static String version = "v24.01.01";
@@ -175,15 +175,15 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
     /**
      * 初始化菜单栏。
      * 包含两个菜单：
-     * - "主题"菜单：单选按钮组列出全部 17 种 FlatLaf 主题，当前主题带选中标记
-     * - "关于"菜单：包含使用教程链接、QQ 联系方式、版本号
+     * - "Темы"菜单：单选按钮组列出全部 17 种 FlatLaf 主题，当前主题带选中标记
+     * - "О программе"菜单：包含使用教程链接、QQ 联系方式、版本号
      */
     private void initMenuBar() {
         JMenuBar jBar = new JMenuBar();
         this.setJMenuBar(jBar);
 
-        // 创建"主题"菜单：单选按钮组保证同一时间只标记一个当前主题
-        JMenu themeMenu = new JMenu("主题");
+        // 创建"Темы"菜单：单选按钮组保证同一时间只标记一个当前主题
+        JMenu themeMenu = new JMenu("Темы");
         jBar.add(themeMenu);
         ButtonGroup themeGroup = new ButtonGroup();
         Arrays.stream(ThemeType.values()).forEach(t -> {
@@ -194,25 +194,25 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
             themeMenuItems.put(t, item);
         });
 
-        // 创建"关于"菜单
-        JMenu menu = new JMenu("关于");
+        // 创建"О программе"菜单
+        JMenu menu = new JMenu("О программе");
 
-        // "使用教程"菜单项：打开腾讯文档教程链接
-        JMenuItem docItem = new JMenuItem("使用教程");
+        // "Инструкция"菜单项：打开腾讯文档教程链接
+        JMenuItem docItem = new JMenuItem("Инструкция");
         docItem.addActionListener(e -> {
             String url = "https://docs.qq.com/doc/DUG5mbElJd29Ud3hJ";
             openUrl(url);
         });
         jBar.add(menu);
 
-        // "QQ 联系方式"菜单项：打开项目 Gitee 仓库
+        // "Контакты QQ"菜单项：打开项目 Gitee 仓库
         JMenuItem qItem = new JMenuItem("qq909429920");
         qItem.addActionListener(e -> {
             String url = "https://gitee.com/ia0l6/CrossFireMacro";
             openUrl(url);
         });
 
-        // "版本号"菜单项：仅显示版本信息
+        // "Версия"菜单项：仅显示版本信息
         JMenuItem vItem = new JMenuItem(version);
         menu.add(docItem);
         menu.add(qItem);
@@ -249,7 +249,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
         dot.setPreferredSize(new Dimension(20, 20));
 
         // 状态文字标签
-        JLabel label = new JLabel("运行状态：已关闭");
+        JLabel label = new JLabel("Состояние: выключено");
         jl_state = label;
         stateDot = dot;
 
@@ -284,7 +284,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
         stateDot.setForeground(stateColor);
         // 圆角描边：标准 Swing 圆角线边框 + 标题边框组合
         ((JComponent) stateCard).setBorder(createCompoundBorder(
-                createTitledBorder(createLineBorder(stateColor, 1, true), "宏开关"),
+                createTitledBorder(createLineBorder(stateColor, 1, true), "Состояние макросов"),
                 createEmptyBorder(6, 10, 10, 10)));
         stateCard.repaint();
     }
@@ -328,7 +328,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
      * 使用 GridBagLayout 网格布局替代旧的绝对定位：
      * - 顶部：使用提示（muted 前景色，弱化层级）
      * - 状态卡片：视觉重心，圆点 + 大号状态文字
-     * - "触发模式" 分组：版本选择 / 侧键选择下拉框
+     * - "Режим срабатывания" 分组：版本选择 / 侧键选择下拉框
      * - 底部：风险警告 + 互斥说明
      *
      * 同时从 config.json 加载上次保存的配置，恢复用户设置。
@@ -347,7 +347,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
         gbc.insets = new Insets(0, 0, 12, 0);
 
         // ---- 使用提示：弱化的说明文字，紧贴顶部 ----
-        JLabel jl_tips = new JLabel("滚轮按下：开启/关闭宏　·　配置自动保存");
+        JLabel jl_tips = new JLabel("Колёсико: вкл./выкл. макросы · Автосохранение");
         jl_tips.setForeground(UIManager.getColor("Label.disabledForeground"));
         jPanel.add(jl_tips, gbc);
 
@@ -364,40 +364,40 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
         mgbc.insets = new Insets(4, 0, 4, 8);
         modePanel.setOpaque(false);
 
-        JLabel jl_type = new JLabel("炼狱触发:");
+        JLabel jl_type = new JLabel("Режим «Инферно»:");
         modePanel.add(jl_type, mgbc);
         JComboBox<String> jcb_type = new JComboBox<>();
-        jcb_type.addItem("侧键（BUTTON5）");
-        jcb_type.addItem("左键（改开火键 K）");
+        jcb_type.addItem("Боковая кнопка (BUTTON5)");
+        jcb_type.addItem("Левая кнопка (клавиша K)");
         mgbc.gridx = 1;
         mgbc.weightx = 1.0;
         mgbc.insets = new Insets(4, 0, 4, 0);
         modePanel.add(jcb_type, mgbc);
 
-        JLabel jl_select_type = new JLabel("侧键功能:");
+        JLabel jl_select_type = new JLabel("Функция боковой кнопки:");
         mgbc.gridx = 0;
         mgbc.weightx = 0.0;
         mgbc.insets = new Insets(4, 0, 4, 8);
         modePanel.add(jl_select_type, mgbc);
         JComboBox<String> jcb_select_type = new JComboBox<>();
-        jcb_select_type.addItem("USP 快速射击");
-        jcb_select_type.addItem("炼狱快刀");
+        jcb_select_type.addItem("USP — быстрая стрельба");
+        jcb_select_type.addItem("Инферно — быстрый нож");
         mgbc.gridx = 1;
         mgbc.weightx = 1.0;
         mgbc.insets = new Insets(4, 0, 4, 0);
         modePanel.add(jcb_select_type, mgbc);
 
         // 分组面板加标题边框，替代旧的裸标签
-        modePanel.setBorder(new TitledBorder("触发设置"));
+        modePanel.setBorder(new TitledBorder("Настройки срабатывания"));
         gbc.gridy = 2;
         jPanel.add(modePanel, gbc);
 
         // ---- 底部提示区：风险警告 + 互斥说明，弱化色 ----
         JPanel noticePanel = new JPanel(new GridLayout(2, 1, 0, 2));
         noticePanel.setOpaque(false);
-        JLabel jl_warm = new JLabel("鼠标宏有风险，使用请谨慎");
+        JLabel jl_warm = new JLabel("Макросы могут привести к блокировке аккаунта.");
         jl_warm.setForeground(UIManager.getColor("Actions.Yellow"));
-        JLabel jl_select = new JLabel("侧键和左键炼狱不共存，只生效一个");
+        JLabel jl_select = new JLabel("Режимы боковой и левой кнопок взаимоисключающие.");
         jl_select.setForeground(UIManager.getColor("Label.disabledForeground"));
         noticePanel.add(jl_warm);
         noticePanel.add(jl_select);
@@ -414,7 +414,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
             try {
                 loaded = GsonUtils.read(fileName, Config.class);
             } catch (Exception ex) {
-                logger.error("读取配置文件失败，使用默认配置: " + fileName, ex);
+                logger.error("Не удалось прочитать конфигурацию. Используются настройки по умолчанию: " + fileName, ex);
             }
             configBean = loaded != null ? loaded : new Config(MouseType.SIDE, 0, ThemeType.FlatGitHubIJTheme);
             if (configBean.getType() == null) {
@@ -443,7 +443,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
         // 主题菜单选中标记与恢复的主题同步
         syncThemeMenuSelection(configBean.getThemeType());
 
-        // "炼狱触发"下拉框事件：切换鼠标触发模式并保存配置
+        // "Режим «Инферно»"下拉框事件：切换鼠标触发模式并保存配置
         jcb_type.addActionListener(e -> {
             int type = jcb_type.getSelectedIndex();
             mouseType = type == 0 ? MouseType.SIDE : MouseType.LEFT;
@@ -452,11 +452,11 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
                 GsonUtils.write(fileName, configBean);
             } catch (IOException ex) {
                 // 保存失败不影响功能，仅记录日志
-                logger.error("保存配置失败: " + fileName, ex);
+                logger.error("Не удалось сохранить конфигурацию: " + fileName, ex);
             }
         });
 
-        // "侧键功能"下拉框事件：切换子功能并保存配置
+        // "Функция боковой кнопки"下拉框事件：切换子功能并保存配置
         jcb_select_type.addActionListener(e -> {
             select = jcb_select_type.getSelectedIndex();
             configBean.setSelected(select);
@@ -464,7 +464,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
                 GsonUtils.write(fileName, configBean);
             } catch (IOException ex) {
                 // 保存失败不影响功能，仅记录日志
-                logger.error("保存配置失败: " + fileName, ex);
+                logger.error("Не удалось сохранить конфигурацию: " + fileName, ex);
             }
         });
     }
@@ -544,7 +544,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
             if (enable) {
                 updateResult(true);
             } else {
-                // 关闭开关的同时停掉所有正在运行的宏，保证"已关闭"状态名副其实
+                // 关闭开关的同时停掉所有正在运行的宏，保证"Выключено"状态名副其实
                 stopAllMacros();
                 updateResult(false);
             }
@@ -605,7 +605,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
 
     /**
      * 停止所有正在运行的宏线程并清空引用。
-     * 用于右键关闭总开关时的"急停"，保证关闭后没有任何宏继续点击。
+     * 用于右键关闭总开关时的"Аварийная остановка"，保证关闭后没有任何宏继续点击。
      */
     private void stopAllMacros() {
         if (pThread != null) {
@@ -686,7 +686,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
      */
     @Override
     public void windowClosing(WindowEvent e) {
-        System.out.println("windowClosing");
+        System.out.println("Закрытие окна");
     }
 
     /**
@@ -694,7 +694,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
      */
     @Override
     public void windowClosed(WindowEvent e) {
-        System.out.println("windowClosed");
+        System.out.println("Окно закрыто");
         try {
             GlobalScreen.unregisterNativeHook();
         } catch (NativeHookException ex) {
@@ -735,7 +735,7 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
      */
     private static void updateResult(boolean on) {
         applyStateColor(on);
-        jl_state.setText(on ? "运行状态：已开启" : "运行状态：已关闭");
+        jl_state.setText(on ? "Состояние: включено" : "Состояние: выключено");
     }
 
     /**
@@ -743,17 +743,17 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
      * 包含右键弹出菜单（打开/退出）和双击恢复窗口功能。
      * 首次启动时会在系统通知栏弹出提示消息。
      *
-     * @param frame 主窗口引用，用于托盘菜单中的"打开"操作
+     * @param frame 主窗口引用，用于托盘菜单中的"Открыть"操作
      */
     private void createTrayIcon(Frame frame) {
         if (!SystemTray.isSupported()) {
-            logger.info("System tray is not supported.");
+            logger.info("Системный трей не поддерживается.");
             return;
         }
 
         try {
-            String title = "CF炼狱助手";
-            String company = "炼狱USP";
+            String title = "CrossFireMacro — RU";
+            String company = "Инферно / USP";
             SystemTray systemTray = SystemTray.getSystemTray();
             Image image = Toolkit.getDefaultToolkit().getImage(Main.class.getResource("/crossfire.png"));
             TrayIcon trayIcon = new TrayIcon(image, title, createMenu(frame));
@@ -775,8 +775,8 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
     /**
      * 创建托盘右键弹出菜单。
      * 包含两个菜单项：
-     * - "打开"：显示并激活主窗口
-     * - "退出"：终止应用程序
+     * - "Открыть"：显示并激活主窗口
+     * - "Выход"：终止应用程序
      *
      * @param frame 主窗口引用
      * @return 构建好的弹出菜单
@@ -784,15 +784,15 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
     private PopupMenu createMenu(Frame frame) {
         PopupMenu menu = new PopupMenu();
 
-        // "打开"菜单项
-        MenuItem openItem = new MenuItem("打开");
+        // "Открыть"菜单项
+        MenuItem openItem = new MenuItem("Открыть");
         openItem.addActionListener(e -> {
             frame.setVisible(true);
             frame.toFront();
         });
 
-        // "退出"菜单项
-        MenuItem exitItem = new MenuItem("退出");
+        // "Выход"菜单项
+        MenuItem exitItem = new MenuItem("Выход");
         exitItem.addActionListener(e -> System.exit(0));
 
         menu.add(openItem);
@@ -814,13 +814,13 @@ public class Main extends JFrame implements WindowListener, NativeMouseInputList
         if (theme == null) {
             theme = ThemeType.FlatGitHubIJTheme;
         }
-        logger.info("切换主题: " + theme);
+        logger.info("Смена темы: " + theme);
         if (configBean != null) {
             configBean.setThemeType(theme);
             try {
                 GsonUtils.write(fileName, configBean);
             } catch (IOException ex) {
-                logger.error("保存主题配置失败: " + fileName, ex);
+                logger.error("Не удалось сохранить тему: " + fileName, ex);
             }
         }
         switch (theme) {

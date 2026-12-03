@@ -3,7 +3,7 @@ package org.example.bean;
 /**
  * FlatLaf IntelliJ 主题类型枚举。
  * 列出了应用程序支持的全部 17 种 FlatLaf IntelliJ 风格主题，
- * 用户可通过菜单栏"主题"菜单切换界面外观。
+ * 用户可通过菜单栏"Темы"菜单切换界面外观。
  *
  * 每个枚举值携带一个中文显示名，用于菜单项展示；
  * Gson 序列化/反序列化基于 name()，不受 displayName 影响。
@@ -13,19 +13,19 @@ package org.example.bean;
  */
 public enum ThemeType {
     /** Arc Dark 暗色主题 */
-    FlatArcDarkIJTheme("Arc 暗色"),
+    FlatArcDarkIJTheme("Arc — тёмная"),
     /** Atom One Dark 暗色主题 */
-    FlatAtomOneDarkIJTheme("Atom One 暗色"),
+    FlatAtomOneDarkIJTheme("Atom One — тёмная"),
     /** Atom One Light 亮色主题 */
-    FlatAtomOneLightIJTheme("Atom One 亮色"),
+    FlatAtomOneLightIJTheme("Atom One — светлая"),
     /** Dracula 暗色主题 */
-    FlatDraculaIJTheme("Dracula 暗色"),
+    FlatDraculaIJTheme("Dracula — тёмная"),
     /** GitHub 亮色主题 */
-    FlatGitHubIJTheme("GitHub 亮色"),
+    FlatGitHubIJTheme("GitHub — светлая"),
     /** GitHub Dark 暗色主题 */
-    FlatGitHubDarkIJTheme("GitHub 暗色"),
+    FlatGitHubDarkIJTheme("GitHub — тёмная"),
     /** Light Owl 亮色主题 */
-    FlatLightOwlIJTheme("Light Owl 亮色"),
+    FlatLightOwlIJTheme("Light Owl — светлая"),
     /** Material Darker 暗色主题 */
     FlatMaterialDarkerIJTheme("Material Darker"),
     /** Material Deep Ocean 深海暗色主题 */
@@ -39,13 +39,13 @@ public enum ThemeType {
     /** Monokai Pro 暗色主题 */
     FlatMonokaiProIJTheme("Monokai Pro"),
     /** Moonlight 月光暗色主题 */
-    FlatMoonlightIJTheme("Moonlight 暗色"),
+    FlatMoonlightIJTheme("Moonlight — тёмная"),
     /** Night Owl 夜猫暗色主题 */
-    FlatNightOwlIJTheme("Night Owl 暗色"),
+    FlatNightOwlIJTheme("Night Owl — тёмная"),
     /** Solarized Dark 暗色主题 */
-    FlatSolarizedDarkIJTheme("Solarized 暗色"),
+    FlatSolarizedDarkIJTheme("Solarized — тёмная"),
     /** Solarized Light 亮色主题 */
-    FlatSolarizedLightIJTheme("Solarized 亮色");
+    FlatSolarizedLightIJTheme("Solarized — светлая");
 
     /** 菜单中展示的中文显示名 */
     private final String displayName;

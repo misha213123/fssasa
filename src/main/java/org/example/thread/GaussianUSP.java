@@ -61,12 +61,12 @@ public class GaussianUSP extends Macro implements Parameter {
     /**
      * 宏主循环。
      * 与炼狱模式不同，每轮循环先抽取本次按下/释放的高斯随机延迟，
-     * 再执行"按下 → 延迟 → 释放 → 延迟"，直到 isStop 被置位；
+     * 再执行"Нажатие → задержка → отпускание → задержка"，直到 isStop 被置位；
      * 停止信号在每轮循环结束后生效。SIDE 模式模拟鼠标左键，LEFT 模式模拟键盘 K 键。
      */
     @Override
     public void run() {
-        logger.info("----------------高斯USP--------------------");
+        logger.info("----------------USP--------------------");
         if (mouseType == MouseType.SIDE) {
             // 侧键模式：模拟鼠标左键快速点击
             while (!isStop) {
